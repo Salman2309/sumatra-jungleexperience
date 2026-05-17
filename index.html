@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumatra Jungle Experience — Bukit Lawang Local Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle: #1a2e1a;
+    --moss: #2d4a2d;
+    --leaf: #4a7c3f;
+    --lime: #7ab648;
+    --gold: #c8a84b;
+    --amber: #e8c84a;
+    --cream: #f5eed8;
+    --fog: #eae6d8;
+    --bark: #6b4c2a;
+    --river: #2d6b7a;
+    --mist: rgba(245,238,216,0.07);
+    --shadow: rgba(10,20,10,0.7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--jungle);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,20,10,0.95) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(10,20,10,0.97); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    color: var(--amber); letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--fog); font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--gold); color: var(--jungle) !important;
+    padding: 0.5rem 1.3rem; border-radius: 2px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--amber) !important; color: var(--jungle) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, rgba(10,20,10,0.92) 40%, rgba(10,20,10,0.3) 100%),
+      url('https://images.unsplash.com/photo-1591017403286-fd8493524e1e?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: slowzoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowzoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.12); }
+  }
+
+  /* leafy overlay */
+  .hero-leaves {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(74,124,63,0.08) 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px; padding: 0 3rem;
+    animation: fadein 1.2s ease both;
+  }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 30px; height: 2px; background: var(--lime);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--cream); margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--amber);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+    color: rgba(245,238,216,0.8); max-width: 500px; margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--jungle);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2.5rem; text-decoration: none;
+    border-radius: 2px; transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,168,75,0.4); }
+  .btn-ghost {
+    border: 1.5px solid rgba(245,238,216,0.4); color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2.5rem; text-decoration: none;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 3rem; z-index: 2;
+    display: flex; gap: 2.5rem;
+    animation: fadein 1.6s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--amber);
+    display: block;
+  }
+  .stat-lbl {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(245,238,216,0.55);
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0.5; animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+  .scroll-hint span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid var(--cream); border-bottom: 2px solid var(--cream); transform: rotate(45deg); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 3rem; }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--lime); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--amber); }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    background: var(--moss);
+    position: relative; overflow: hidden;
+  }
+  #about::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(122,182,72,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; height: 500px; object-fit: cover; border-radius: 4px;
+    display: block;
+  }
+  .about-img-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); color: var(--jungle);
+    width: 130px; height: 130px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; text-align: center;
+    box-shadow: 0 8px 30px rgba(200,168,75,0.5);
+  }
+  .badge-num { font-size: 2rem; font-weight: 900; line-height: 1; }
+  .badge-lbl { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.3; }
+
+  .about-text p {
+    font-size: 1rem; line-height: 1.9; color: rgba(245,238,216,0.8);
+    margin-bottom: 1.5rem;
+  }
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    padding: 1.2rem; border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .pillar:hover { border-color: var(--lime); }
+  .pillar-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .pillar h4 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; color: var(--amber); margin-bottom: 0.3rem; }
+  .pillar p { font-size: 0.8rem; color: rgba(245,238,216,0.6); line-height: 1.5; }
+
+  /* ── ADVENTURES ── */
+  #adventures {
+    background: var(--jungle);
+  }
+  .adv-intro { max-width: 600px; margin-bottom: 4rem; }
+  .adv-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .adv-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--moss);
+  }
+  .adv-card:first-child { grid-column: span 2; }
+  .adv-img {
+    width: 100%; height: 380px; object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .adv-card:first-child .adv-img { height: 380px; }
+  .adv-card:hover .adv-img { transform: scale(1.07); }
+  .adv-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,20,10,0.95) 0%, rgba(10,20,10,0.1) 60%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem;
+  }
+  .adv-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--lime); margin-bottom: 0.5rem;
+  }
+  .adv-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .adv-card:first-child .adv-name { font-size: 2.2rem; }
+  .adv-desc {
+    font-size: 0.82rem; line-height: 1.6;
+    color: rgba(245,238,216,0.7);
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+  .adv-card:hover .adv-desc { max-height: 100px; }
+  .adv-tag-row {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem;
+  }
+  .adv-tag {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.7rem;
+    border: 1px solid rgba(122,182,72,0.5); color: var(--lime);
+    border-radius: 2px;
+  }
+
+  /* second row */
+  .adv-grid-2 {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-top: none; margin-top: 0;
+  }
+  .adv-grid-2 .adv-card { grid-column: span 1; }
+  .adv-grid-2 .adv-img { height: 260px; }
+
+  /* ── PACKAGES ── */
+  #packages {
+    background: var(--bark);
+    position: relative; overflow: hidden;
+  }
+  #packages::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      linear-gradient(135deg, rgba(10,20,10,0.7) 0%, rgba(10,20,10,0.4) 100%),
+      url('https://images.unsplash.com/photo-1597645587822-e99fa5d45d25?w=1600&q=80') center/cover;
+    opacity: 0.35;
+  }
+  .pkg-intro { position: relative; z-index: 1; max-width: 600px; margin-bottom: 4rem; }
+  .pkg-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .pkg-card {
+    background: rgba(26,46,26,0.92); border: 1px solid rgba(122,182,72,0.15);
+    padding: 2.5rem 2rem; border-radius: 4px;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .pkg-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--lime), var(--amber));
+    transform: scaleX(0); transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .pkg-card:hover { transform: translateY(-6px); border-color: rgba(122,182,72,0.4); box-shadow: 0 20px 60px rgba(10,20,10,0.6); }
+  .pkg-card:hover::before { transform: scaleX(1); }
+  .pkg-card.featured { background: rgba(45,74,45,0.95); border-color: rgba(200,168,75,0.4); }
+  .pkg-badge {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    background: var(--gold); color: var(--jungle);
+    padding: 0.25rem 0.8rem; border-radius: 2px;
+    display: inline-block; margin-bottom: 1.5rem;
+  }
+  .pkg-duration {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.5rem; font-weight: 900; color: var(--amber); line-height: 1;
+  }
+  .pkg-duration span { font-size: 1rem; font-weight: 600; color: rgba(245,238,216,0.5); margin-left: 0.3rem; }
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin: 0.8rem 0 1rem;
+  }
+  .pkg-includes {
+    list-style: none; margin-bottom: 1.8rem;
+  }
+  .pkg-includes li {
+    font-size: 0.85rem; color: rgba(245,238,216,0.7);
+    padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .pkg-includes li::before { content: '✦'; color: var(--lime); font-size: 0.6rem; flex-shrink: 0; }
+  .pkg-price { margin-bottom: 1.5rem; }
+  .pkg-price .from { font-size: 0.72rem; color: rgba(245,238,216,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+  .pkg-price .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--cream);
+  }
+  .pkg-price .per { font-size: 0.75rem; color: rgba(245,238,216,0.5); }
+  .btn-pkg {
+    display: block; text-align: center; text-decoration: none;
+    padding: 0.85rem; border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: all 0.3s;
+    border: 1.5px solid var(--lime); color: var(--lime);
+  }
+  .btn-pkg:hover { background: var(--lime); color: var(--jungle); }
+  .pkg-card.featured .btn-pkg { background: var(--gold); border-color: var(--gold); color: var(--jungle); }
+  .pkg-card.featured .btn-pkg:hover { background: var(--amber); border-color: var(--amber); }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: var(--moss); }
+  .dest-layout {
+    display: grid; grid-template-columns: 350px 1fr; gap: 4rem; align-items: start;
+  }
+  .dest-sidebar { position: sticky; top: 100px; }
+  .dest-list { list-style: none; margin-top: 2rem; }
+  .dest-item {
+    padding: 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dest-item:hover, .dest-item.active { padding-left: 0.8rem; border-bottom-color: var(--lime); }
+  .dest-item-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .dest-item-sub { font-size: 0.78rem; color: rgba(245,238,216,0.5); letter-spacing: 0.05em; margin-top: 0.2rem; }
+  .dest-item-arrow { color: var(--lime); font-size: 1.2rem; opacity: 0; transition: opacity 0.3s; }
+  .dest-item:hover .dest-item-arrow, .dest-item.active .dest-item-arrow { opacity: 1; }
+
+  .dest-panel { display: none; }
+  .dest-panel.active { display: block; }
+  .dest-panel-img {
+    width: 100%; height: 400px; object-fit: cover; border-radius: 4px; margin-bottom: 2rem;
+  }
+  .dest-panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem;
+  }
+  .dest-panel-body {
+    font-size: 0.95rem; line-height: 1.9; color: rgba(245,238,216,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .dest-highlights {
+    display: flex; gap: 0.8rem; flex-wrap: wrap;
+  }
+  .dest-hl {
+    background: rgba(122,182,72,0.12); border: 1px solid rgba(122,182,72,0.3);
+    color: var(--lime); font-size: 0.8rem; font-weight: 500;
+    padding: 0.4rem 1rem; border-radius: 2px;
+  }
+
+  /* ── WILDLIFE ── */
+  #wildlife {
+    background: linear-gradient(180deg, var(--jungle) 0%, var(--moss) 100%);
+    text-align: center;
+  }
+  .wildlife-title-wrap { max-width: 700px; margin: 0 auto 4rem; }
+  .wildlife-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+  }
+  .wl-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+    padding: 1.8rem 1rem; border-radius: 4px; text-align: center;
+    transition: all 0.4s; cursor: default;
+  }
+  .wl-card:hover { background: rgba(122,182,72,0.1); border-color: var(--lime); transform: translateY(-4px); }
+  .wl-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.8rem; }
+  .wl-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .wl-status { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    background: var(--jungle);
+    text-align: center;
+  }
+  .test-intro { max-width: 500px; margin: 0 auto 4rem; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    text-align: left;
+  }
+  .test-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem; border-radius: 4px; position: relative;
+    transition: border-color 0.3s;
+  }
+  .test-card:hover { border-color: rgba(200,168,75,0.3); }
+  .test-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; line-height: 1; color: var(--amber); opacity: 0.5;
+    position: absolute; top: 1rem; left: 1.5rem;
+  }
+  .test-body {
+    font-size: 0.9rem; line-height: 1.8; color: rgba(245,238,216,0.75);
+    padding-top: 2rem; margin-bottom: 1.5rem; font-style: italic;
+  }
+  .test-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--leaf); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem;
+    color: var(--cream); flex-shrink: 0;
+  }
+  .test-name { font-weight: 600; font-size: 0.88rem; }
+  .test-from { font-size: 0.75rem; color: rgba(245,238,216,0.4); }
+  .test-stars { color: var(--amber); font-size: 0.75rem; letter-spacing: 0.05em; }
+
+  /* ── BOOKING / CONTACT ── */
+  #booking {
+    background: var(--moss);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .booking-text .section-title { margin-bottom: 1.2rem; }
+  .booking-text p {
+    font-size: 0.95rem; line-height: 1.8; color: rgba(245,238,216,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.88rem; color: rgba(245,238,216,0.7);
+  }
+  .contact-icon {
+    width: 38px; height: 38px; background: rgba(122,182,72,0.15);
+    border: 1px solid rgba(122,182,72,0.3); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .booking-form {
+    background: rgba(10,20,10,0.5); border: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem; border-radius: 4px;
+  }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.8rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,238,216,0.5); margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 2px;
+    color: var(--cream); font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem; padding: 0.75rem 1rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,238,216,0.25); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--lime); }
+  .form-group select option { background: var(--jungle); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--jungle);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem; border: none; border-radius: 2px; cursor: pointer;
+    transition: all 0.3s; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--amber); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(5,12,5,1);
+    padding: 4rem 3rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+    color: var(--amber); text-decoration: none; display: block; margin-bottom: 1rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem; color: rgba(245,238,216,0.45); line-height: 1.7; max-width: 280px;
+  }
+  .footer-col h5 {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a {
+    font-size: 0.85rem; color: rgba(245,238,216,0.45); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: rgba(245,238,216,0.3);
+  }
+  .footer-bottom a { color: var(--lime); text-decoration: none; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #25D366; color: #fff;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #about, #booking { grid-template-columns: 1fr; }
+    .adv-grid { grid-template-columns: 1fr 1fr; }
+    .adv-card:first-child { grid-column: span 2; }
+    .adv-grid-2 { grid-template-columns: 1fr 1fr; }
+    .pkg-grid { grid-template-columns: 1fr; }
+    .dest-layout { grid-template-columns: 1fr; }
+    .dest-sidebar { position: static; }
+    .wildlife-grid { grid-template-columns: repeat(3, 1fr); }
+    .test-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { bottom: 1.5rem; right: 1.5rem; gap: 1.5rem; }
+    .hero-content { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Sumatra<span>Jungle</span>Experience</a>
+  <ul class="nav-links">
+    <li><a href="#adventures">Adventures</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#wildlife">Wildlife</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-leaves"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Bukit Lawang Local Guides · Est. 2010</div>
+    <h1 class="hero-title">
+      Into the <em>Wild Heart</em><br>of North Sumatra
+    </h1>
+    <p class="hero-desc">
+      Track wild orangutans at dawn. Summit smoldering volcanoes. Drift through jungle rivers. 
+      Discover one of Earth's last great rainforests — with guides born and raised inside it.
+    </p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">Explore Packages</a>
+      <a href="#adventures" class="btn-ghost">View Adventures</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-lbl">Tours Run</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">15+</span>
+      <span class="stat-lbl">Years Local</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">98%</span>
+      <span class="stat-lbl">5-Star Reviews</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap">
+    <img
+      src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=900&q=80"
+      alt="Local guide in Gunung Leuser jungle"
+      class="about-img-main"
+    >
+    <div class="about-img-badge">
+      <span class="badge-num">✦</span>
+      <span class="badge-lbl">HPI Certified<br>Local Guides</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-title">Born from the <em>Jungle,</em><br>Living for It</h2>
+    <p>
+      Sumatra Jungle Experience is a collective of certified local guides from Bukit Lawang —
+      a village nestled on the edge of Gunung Leuser National Park, one of Southeast Asia's
+      last great rainforests and home to all four of Sumatra's critically endangered megafauna.
+    </p>
+    <p>
+      We believe the best wilderness guides are those who grew up in the wild. Every trail,
+      every river crossing, every bird call — we know this jungle because it is our home.
+      And every booking directly supports the local community that protects it.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <h4>Eco-Tourism</h4>
+        <p>Zero plastic, small groups, low-impact camps deep in nature.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🏘️</div>
+        <h4>Community First</h4>
+        <p>100% of profits stay with Bukit Lawang families & conservation.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📜</div>
+        <h4>HPI Certified</h4>
+        <p>All guides hold Indonesian Tourist Guide Association certification.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🦧</div>
+        <h4>Ethical Wildlife</h4>
+        <p>No feeding, no interference. Orangutans and you — as nature intended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVENTURES -->
+<section id="adventures">
+  <div class="adv-intro">
+    <div class="section-tag">Adventures</div>
+    <h2 class="section-title">Choose Your <em>Expedition</em></h2>
+    <p style="font-size:0.95rem;color:rgba(245,238,216,0.65);line-height:1.8;">
+      From half-day jungle walks to 7-day deep wilderness expeditions across North Sumatra —
+      every adventure is guided, ethical, and unforgettable.
+    </p>
+  </div>
+
+  <div class="adv-grid">
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1578507065522-c29c9a052cef?w=1000&q=80" alt="Orangutan trekking" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">01 — Flagship Experience</div>
+        <div class="adv-name">Orangutan Jungle Trek</div>
+        <div class="adv-desc">Hike deep into Gunung Leuser National Park, sleeping in jungle camps and tracking wild Sumatran orangutans through ancient rainforest. The most iconic adventure in Bukit Lawang.</div>
+        <div class="adv-tag-row">
+          <span class="adv-tag">1–7 Days</span>
+          <span class="adv-tag">Jungle Camping</span>
+          <span class="adv-tag">Wildlife</span>
+        </div>
+      </div>
+    </div>
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Volcano trekking" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">02</div>
+        <div class="adv-name">Volcano Summit</div>
+        <div class="adv-desc">Conquer Mount Sibayak at sunrise — sulfuric craters, steaming vents, panoramic views over Sumatra and Lake Toba.</div>
+        <div class="adv-tag-row">
+          <span class="adv-tag">Hiking</span>
+          <span class="adv-tag">Berastagi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adv-grid-2">
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80" alt="River tubing" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">03</div>
+        <div class="adv-name">River Tubing</div>
+        <div class="adv-desc">Drift through the jungle on an inflatable tube — an exhilarating finale to any jungle trek.</div>
+        <div class="adv-tag-row"><span class="adv-tag">Water</span></div>
+      </div>
+    </div>
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&q=80" alt="Elephant sanctuary" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">04</div>
+        <div class="adv-name">Elephant Sanctuary</div>
+        <div class="adv-desc">Visit Tangkahan — the "Hidden Paradise" — and walk alongside rescued Sumatran elephants through the river.</div>
+        <div class="adv-tag-row"><span class="adv-tag">Tangkahan</span><span class="adv-tag">Eco</span></div>
+      </div>
+    </div>
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Lake Toba" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">05</div>
+        <div class="adv-name">Lake Toba & Batak Culture</div>
+        <div class="adv-desc">Explore the world's largest volcanic crater lake and immerse in ancient Batak traditions on Samosir Island.</div>
+        <div class="adv-tag-row"><span class="adv-tag">Culture</span><span class="adv-tag">Lake</span></div>
+      </div>
+    </div>
+    <div class="adv-card">
+      <img src="https://images.unsplash.com/photo-1518275977630-2a9d3442d1b4?w=600&q=80" alt="Night trek" class="adv-img">
+      <div class="adv-overlay">
+        <div class="adv-num">06</div>
+        <div class="adv-name">Night Trek & Bat Cave</div>
+        <div class="adv-desc">Enter the jungle after dark — spotting nocturnal wildlife, guided to the Bat Cave as thousands emerge at dusk.</div>
+        <div class="adv-tag-row"><span class="adv-tag">Night</span><span class="adv-tag">Wildlife</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="pkg-intro">
+    <div class="section-tag">Pricing & Packages</div>
+    <h2 class="section-title">Your <em>Perfect</em> Journey</h2>
+    <p style="font-size:0.95rem;color:rgba(245,238,216,0.65);line-height:1.8;">
+      All packages include certified local guide, jungle meals, camping gear, and park permits. 
+      Every itinerary is fully customizable.
+    </p>
+  </div>
+  <div class="pkg-grid">
+
+    <div class="pkg-card">
+      <div class="pkg-duration">1<span>Day</span></div>
+      <h3 class="pkg-name">Jungle Day Walk</h3>
+      <ul class="pkg-includes">
+        <li>6–7 hour guided jungle trek</li>
+        <li>Wild orangutan encounter</li>
+        <li>Bat Cave visit</li>
+        <li>River tubing return</li>
+        <li>Jungle lunch included</li>
+      </ul>
+      <div class="pkg-price">
+        <div class="from">From</div>
+        <div class="amount">$45</div>
+        <div class="per">per person</div>
+      </div>
+      <a href="#booking" class="btn-pkg">Book This Trip</a>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-badge">⭐ Most Popular</div>
+      <div class="pkg-duration">2<span>Days</span></div>
+      <h3 class="pkg-name">Jungle Overnight</h3>
+      <ul class="pkg-includes">
+        <li>Deep jungle expedition</li>
+        <li>Overnight jungle camp</li>
+        <li>Wild orangutan & gibbon sightings</li>
+        <li>All jungle meals included</li>
+        <li>River tubing return</li>
+        <li>Campfire storytelling</li>
+      </ul>
+      <div class="pkg-price">
+        <div class="from">From</div>
+        <div class="amount">$85</div>
+        <div class="per">per person</div>
+      </div>
+      <a href="#booking" class="btn-pkg">Book This Trip</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-duration">7<span>Days</span></div>
+      <h3 class="pkg-name">North Sumatra Explorer</h3>
+      <ul class="pkg-includes">
+        <li>Bukit Lawang jungle trek (3 nights)</li>
+        <li>Tangkahan elephant sanctuary</li>
+        <li>Mt. Sibayak sunrise hike</li>
+        <li>Lake Toba & Samosir Island</li>
+        <li>Berastagi highland market</li>
+        <li>Sipiso-Piso Waterfall</li>
+        <li>All transport & accommodation</li>
+      </ul>
+      <div class="pkg-price">
+        <div class="from">From</div>
+        <div class="amount">$480</div>
+        <div class="per">per person</div>
+      </div>
+      <a href="#booking" class="btn-pkg">Book This Trip</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="dest-layout">
+    <div class="dest-sidebar">
+      <div class="section-tag">Explore</div>
+      <h2 class="section-title">North Sumatra<br><em>Destinations</em></h2>
+      <ul class="dest-list">
+        <li class="dest-item active" onclick="showDest('bukitlawang', this)">
+          <div>
+            <div class="dest-item-name">Bukit Lawang</div>
+            <div class="dest-item-sub">Gunung Leuser National Park</div>
+          </div>
+          <span class="dest-item-arrow">→</span>
+        </li>
+        <li class="dest-item" onclick="showDest('tangkahan', this)">
+          <div>
+            <div class="dest-item-name">Tangkahan</div>
+            <div class="dest-item-sub">The Hidden Paradise</div>
+          </div>
+          <span class="dest-item-arrow">→</span>
+        </li>
+        <li class="dest-item" onclick="showDest('berastagi', this)">
+          <div>
+            <div class="dest-item-name">Berastagi</div>
+            <div class="dest-item-sub">Highland Volcano Country</div>
+          </div>
+          <span class="dest-item-arrow">→</span>
+        </li>
+        <li class="dest-item" onclick="showDest('laketoba', this)">
+          <div>
+            <div class="dest-item-name">Lake Toba</div>
+            <div class="dest-item-sub">World's Largest Volcanic Lake</div>
+          </div>
+          <span class="dest-item-arrow">→</span>
+        </li>
+        <li class="dest-item" onclick="showDest('ketambe', this)">
+          <div>
+            <div class="dest-item-name">Ketambe</div>
+            <div class="dest-item-sub">Remote Jungle Research Station</div>
+          </div>
+          <span class="dest-item-arrow">→</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="dest-panels">
+
+      <div class="dest-panel active" id="dest-bukitlawang">
+        <img src="https://images.unsplash.com/photo-1563302111-eab4b145e6c9?w=900&q=80" alt="Bukit Lawang" class="dest-panel-img">
+        <h3 class="dest-panel-title">Bukit Lawang</h3>
+        <p class="dest-panel-body">
+          The world's premier eco-village for orangutan encounters, perched on the Bohorok River 
+          at the eastern edge of Gunung Leuser National Park — a 7,927 km² UNESCO World Heritage Site.
+          Home to wild Sumatran orangutans, Thomas leaf monkeys, siamang gibbons, and sun bears, 
+          Bukit Lawang is where your jungle story begins. Trek from 3 hours to 7 days. Sleep under a 
+          canopy where orangutans nest overhead. Return to the village by bamboo raft through 
+          glittering rapids.
+        </p>
+        <div class="dest-highlights">
+          <span class="dest-hl">🦧 Wild Orangutans</span>
+          <span class="dest-hl">🏕️ Jungle Camping</span>
+          <span class="dest-hl">🛶 River Tubing</span>
+          <span class="dest-hl">🦇 Bat Cave</span>
+          <span class="dest-hl">🌿 UNESCO Heritage</span>
+        </div>
+      </div>
+
+      <div class="dest-panel" id="dest-tangkahan">
+        <img src="https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?w=900&q=80" alt="Tangkahan elephant" class="dest-panel-img">
+        <h3 class="dest-panel-title">Tangkahan</h3>
+        <p class="dest-panel-body">
+          Once threatened by illegal logging, Tangkahan was transformed by its community into the 
+          "Hidden Paradise of Sumatra." A remote jungle retreat on the Kualas Buluh River, just 
+          2.5 hours from Bukit Lawang, Tangkahan is home to rescued Sumatran elephants that patrol 
+          the national park daily. Wade the river with gentle giants, trek through pristine forest, 
+          and soak in natural hot springs that emerge from the jungle floor.
+        </p>
+        <div class="dest-highlights">
+          <span class="dest-hl">🐘 Elephant Walking</span>
+          <span class="dest-hl">🌊 River Tubing</span>
+          <span class="dest-hl">♨️ Hot Springs</span>
+          <span class="dest-hl">🌳 Old Growth Forest</span>
+        </div>
+      </div>
+
+      <div class="dest-panel" id="dest-berastagi">
+        <img src="https://images.unsplash.com/photo-1562962230-16f8ce84bda6?w=900&q=80" alt="Volcano Sibayak Berastagi" class="dest-panel-img">
+        <h3 class="dest-panel-title">Berastagi</h3>
+        <p class="dest-panel-body">
+          A cool highland market town flanked by two active volcanoes — Mount Sibayak (2,212m) 
+          and the brooding Mount Sinabung. Wake before dawn for a guided sunrise trek up Sibayak's 
+          sulfuric crater, where fumaroles hiss and steam, and panoramic views sweep across to Lake Toba 
+          and the Medan metropolis below. Descend through misty forest to natural hot springs. 
+          Then explore the famous fruit and flower market, surrounded by Karo Batak culture.
+        </p>
+        <div class="dest-highlights">
+          <span class="dest-hl">🌋 Mt. Sibayak Sunrise Trek</span>
+          <span class="dest-hl">🌋 Mt. Sinabung Views</span>
+          <span class="dest-hl">♨️ Hot Springs</span>
+          <span class="dest-hl">🥭 Fruit Market</span>
+          <span class="dest-hl">🏡 Karo Tribe Villages</span>
+        </div>
+      </div>
+
+      <div class="dest-panel" id="dest-laketoba">
+        <img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=900&q=80" alt="Lake Toba" class="dest-panel-img">
+        <h3 class="dest-panel-title">Lake Toba</h3>
+        <p class="dest-panel-body">
+          Born from a supervolcanic eruption 75,000 years ago, Lake Toba is the largest volcanic 
+          crater lake on Earth — 100km long, 30km wide, and 505m deep. At its center, Samosir Island 
+          rises from the water, home to the Toba Batak people whose ancient culture, traditional longhouses, 
+          stone-age tribunal courts, and living dances make this one of Indonesia's most culturally 
+          rich destinations. Stop at the spectacular Sipiso-Piso Waterfall on the approach, and 
+          explore the island by motorbike.
+        </p>
+        <div class="dest-highlights">
+          <span class="dest-hl">⛵ Samosir Island</span>
+          <span class="dest-hl">🏛️ Batak Culture</span>
+          <span class="dest-hl">💧 Sipiso-Piso Waterfall</span>
+          <span class="dest-hl">🏍️ Motorbike Tour</span>
+          <span class="dest-hl">🎭 Traditional Dance</span>
+        </div>
+      </div>
+
+      <div class="dest-panel" id="dest-ketambe">
+        <img src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=900&q=80" alt="Ketambe jungle" class="dest-panel-img">
+        <h3 class="dest-panel-title">Ketambe</h3>
+        <p class="dest-panel-body">
+          For the truly intrepid — Ketambe is a remote jungle research station deep in Aceh province, 
+          accessible via a challenging off-road drive from Bukit Lawang. One of the last places on Earth 
+          where Sumatran orangutans, tigers, elephants, and rhinos all share the same forest. 
+          Multi-day expeditions into Ketambe offer an encounter with wild Sumatra unchanged for millennia — 
+          dense, dark, and extraordinarily alive. Not for the faint-hearted. Unforgettable for everyone else.
+        </p>
+        <div class="dest-highlights">
+          <span class="dest-hl">🦧 Deep Jungle Trek</span>
+          <span class="dest-hl">🐅 Tiger Territory</span>
+          <span class="dest-hl">🌿 Research Station</span>
+          <span class="dest-hl">🏕️ Multi-day Expedition</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WILDLIFE -->
+<section id="wildlife">
+  <div class="wildlife-title-wrap">
+    <div class="section-tag" style="justify-content:center;">Wildlife</div>
+    <h2 class="section-title">Sumatra's <em>Rare</em> Guardians</h2>
+    <p style="font-size:0.95rem;color:rgba(245,238,216,0.65);line-height:1.8;">
+      Gunung Leuser National Park is one of the only places on Earth where all four of Sumatra's 
+      critically endangered large mammals still roam free. Your trek directly funds their protection.
+    </p>
+  </div>
+  <div class="wildlife-grid">
+    <div class="wl-card">
+      <span class="wl-emoji">🦧</span>
+      <div class="wl-name">Sumatran Orangutan</div>
+      <div class="wl-status">Critically Endangered</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐅</span>
+      <div class="wl-name">Sumatran Tiger</div>
+      <div class="wl-status">Critically Endangered</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🦏</span>
+      <div class="wl-name">Sumatran Rhinoceros</div>
+      <div class="wl-status">Critically Endangered</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐘</span>
+      <div class="wl-name">Sumatran Elephant</div>
+      <div class="wl-status">Critically Endangered</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐒</span>
+      <div class="wl-name">Thomas Leaf Monkey</div>
+      <div class="wl-status">Vulnerable</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐦</span>
+      <div class="wl-name">Helmeted Hornbill</div>
+      <div class="wl-status">Critically Endangered</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐻</span>
+      <div class="wl-name">Sun Bear</div>
+      <div class="wl-status">Vulnerable</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🐍</span>
+      <div class="wl-name">Reticulated Python</div>
+      <div class="wl-status">Least Concern</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🦎</span>
+      <div class="wl-name">Water Monitor</div>
+      <div class="wl-status">Least Concern</div>
+    </div>
+    <div class="wl-card">
+      <span class="wl-emoji">🎵</span>
+      <div class="wl-name">Siamang Gibbon</div>
+      <div class="wl-status">Endangered</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-intro">
+    <div class="section-tag" style="justify-content:center;">Reviews</div>
+    <h2 class="section-title">What <em>Travelers</em> Say</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">
+        The two-night jungle trek was the single best travel experience of my life. 
+        We woke up to gibbons singing and an orangutan 10 meters away building a nest. 
+        Our guide knew every tree, every animal call. Absolutely magical.
+      </p>
+      <div class="test-author">
+        <div class="test-avatar">S</div>
+        <div>
+          <div class="test-name">Sophie M.</div>
+          <div class="test-from">🇩🇪 Germany · Jungle Trek 2N</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">
+        We did the full 7-day North Sumatra package — from Bukit Lawang to Lake Toba via 
+        Tangkahan. The elephant experience at Tangkahan and the sunrise hike up Sibayak 
+        were incredible. Perfectly organized, truly local, genuinely sustainable.
+      </p>
+      <div class="test-author">
+        <div class="test-avatar">J</div>
+        <div>
+          <div class="test-name">James & Priya K.</div>
+          <div class="test-from">🇦🇺 Australia · 7-Day Explorer</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">
+        I was nervous about camping in the jungle alone as a solo female traveler. 
+        The team made me feel completely safe and included. The sounds of the jungle at night — 
+        the insects, the frogs, the gibbons at dawn — I will never forget them.
+      </p>
+      <div class="test-author">
+        <div class="test-avatar">L</div>
+        <div>
+          <div class="test-name">Laura T.</div>
+          <div class="test-from">🇨🇦 Canada · Solo Trek 1N</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-text">
+    <div class="section-tag">Contact & Booking</div>
+    <h2 class="section-title">Ready to <em>Enter</em><br>the Jungle?</h2>
+    <p>
+      Every adventure is custom-designed around you. Tell us your dates, group size, 
+      and dream experience — and we'll craft an itinerary from Bukit Lawang that exceeds 
+      every expectation.
+    </p>
+    <p>
+      We respond to all enquiries within 24 hours. Book now, pay later 
+      — no upfront deposit required for most packages.
+    </p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span>Bukit Lawang, Langkat Regency, North Sumatra, Indonesia</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <span>WhatsApp: +62 813 6410 8007</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <span>info@sumatrajungleexperience.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <span>Available daily 07:00 – 20:00 WIB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-form">
+    <div class="form-title">Send an Enquiry</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@email.com">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Arrival Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Group Size</label>
+        <select>
+          <option value="">Select...</option>
+          <option>Solo (1 person)</option>
+          <option>2 persons</option>
+          <option>3–4 persons</option>
+          <option>5–8 persons</option>
+          <option>9+ persons</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Package of Interest</label>
+      <select>
+        <option value="">Select a package...</option>
+        <option>Jungle Day Walk (1 Day)</option>
+        <option>Jungle Overnight (2 Days)</option>
+        <option>Jungle Adventure (3 Days)</option>
+        <option>North Sumatra Explorer (7 Days)</option>
+        <option>Custom Itinerary</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell Us Your Dream Adventure</label>
+      <textarea placeholder="Any special requests, fitness level, dietary needs, or places you want to see..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="handleSubmit()">Send My Enquiry →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Sumatra Jungle Experience</a>
+      <p>
+        Local guides from Bukit Lawang offering ethical, community-based jungle trekking and 
+        adventure tours across North Sumatra since 2010. HPI certified. Eco-friendly. Unforgettable.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>Adventures</h5>
+      <ul>
+        <li><a href="#">Orangutan Trekking</a></li>
+        <li><a href="#">Volcano Hiking</a></li>
+        <li><a href="#">River Tubing</a></li>
+        <li><a href="#">Elephant Sanctuary</a></li>
+        <li><a href="#">Night Trek</a></li>
+        <li><a href="#">Lake Toba Tours</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#">Bukit Lawang</a></li>
+        <li><a href="#">Tangkahan</a></li>
+        <li><a href="#">Berastagi</a></li>
+        <li><a href="#">Lake Toba</a></li>
+        <li><a href="#">Samosir Island</a></li>
+        <li><a href="#">Ketambe</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Information</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Ethical Trekking Policy</a></li>
+        <li><a href="#">What to Pack</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#booking">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sumatra Jungle Experience · Bukit Lawang, North Sumatra</span>
+    <span>Made with 🌿 by the jungle community · <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/6281364108007" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Destination switcher
+  function showDest(id, el) {
+    document.querySelectorAll('.dest-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dest-item').forEach(i => i.classList.remove('active'));
+    document.getElementById('dest-' + id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Booking form handler
+  function handleSubmit() {
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '✓ Enquiry Sent! We\'ll reply within 24 hours.';
+    btn.style.background = '#7ab648';
+    btn.style.color = '#fff';
+    btn.disabled = true;
+  }
+
+  // Staggered reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pkg-card, .wl-card, .test-card, .pillar').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
